@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>هزيم الرعد 2026 | القائد يوسف مصطفى</title>
+    <style>
+        /* --- التصميم العام (يوسف 2026) --- */
+        :root {
+            --neon-blue: #00d2ff;
+            --space-black: #020b1a;
+            --gold: #ffd700;
+            --glass: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: var(--space-black) url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072') no-repeat center center fixed;
+            background-size: cover;
+            color: white; margin: 0; overflow-x: hidden;
+        }
+
+        .overlay { background: rgba(2, 11, 26, 0.85); min-height: 100vh; backdrop-filter: blur(8px); }
+
+        header { padding: 50px 20px; text-align: center; }
+        h1 { font-size: 3rem; text-shadow: 0 0 20px var(--neon-blue); margin: 0; animation: glow 2s infinite alternate; }
+        @keyframes glow { from { text-shadow: 0 0 10px var(--neon-blue); } to { text-shadow: 0 0 30px var(--neon-blue), 0 0 40px #fff; } }
+        .designer { color: var(--gold); font-size: 1.3rem; border: 2px solid var(--gold); display: inline-block; padding: 5px 25px; border-radius: 50px; margin-top: 15px; font-weight: bold; }
+
+        /* القائمة الرئيسية */
+        .grid-menu {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px; padding: 40px; max-width: 1200px; margin: auto;
+        }
+
+        .card {
+            background: var(--glass); border: 2px solid var(--neon-blue); border-radius: 20px;
+            padding: 30px; text-align: center; cursor: pointer; transition: 0.4s;
+            backdrop-filter: blur(10px); font-size: 1.2rem; font-weight: bold;
+        }
+
+        .card:hover { transform: translateY(-10px) scale(1.05); background: var(--neon-blue); color: black; box-shadow: 0 0 30px var(--neon-blue); }
+
+        /* الأقسام */
+        .page { display: none; padding: 40px 20px; max-width: 1000px; margin: auto; animation: slideUp 0.6s ease; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: translateY(0); } }
+
+        .btn-back { background: white; color: black; padding: 10px 30px; border-radius: 50px; cursor: pointer; border: none; font-weight: bold; margin-bottom: 25px; transition: 0.3s; }
+        .btn-back:hover { background: var(--gold); }
+
+        /* --- راديو الفضاء المطور --- */
+        .music-player { background: rgba(0,0,0,0.7); padding: 30px; border-radius: 30px; border: 2px solid var(--gold); text-align: center; box-shadow: 0 0 20px var(--gold); }
+        .visualizer { display: flex; justify-content: center; gap: 6px; height: 40px; margin: 20px 0; }
+        .bar { width: 6px; background: var(--neon-blue); animation: bounce 0.5s infinite alternate; display: none; border-radius: 3px; }
+        @keyframes bounce { from { height: 5px; } to { height: 40px; } }
+        .player-controls button { background: var(--neon-blue); border: none; padding: 12px 25px; border-radius: 12px; cursor: pointer; margin: 5px; font-weight: bold; font-size: 1.2rem; }
+
+        /* --- رحلة الصاروخ 3D --- */
+        .scene-3d { 
+            perspective: 1200px; width: 100%; height: 450px; background: radial-gradient(circle, #0a0a2a, #000); 
+            border-radius: 25px; position: relative; overflow: hidden; border: 2px solid var(--neon-blue);
+        }
+        .planet-3d { 
+            width: 180px; height: 180px; border-radius: 50%; position: absolute; right: 15%; top: 25%; display: none;
+            box-shadow: inset -25px -25px 60px #000, 0 0 40px var(--neon-blue); 
+            background: linear-gradient(90deg, #ff4e50, #f9d423, #ff4e50);
+            background-size: 200% 100%; animation: rotatePlanet 12s linear infinite;
+        }
+        @keyframes rotatePlanet { from { background-position: 0%; } to { background-position: 200%; } }
+        #rocket { font-size: 60px; position: absolute; left: 10%; top: 40%; transition: 3.5s cubic-bezier(0.4, 0, 0.2, 1); z-index: 10; filter: drop-shadow(0 0 10px #fff); }
+
+        /* --- الاختبار (10 أسئلة) --- */
+        .quiz-container { background: var(--glass); padding: 35px; border-radius: 25px; border: 1px solid var(--neon-blue); }
+        .opt-btn { display: block; width: 100%; padding: 18px; margin: 12px 0; background: rgba(255,255,255,0.07); border: 1px solid white; color: white; border-radius: 12px; cursor: pointer; text-align: right; font-size: 1.2rem; transition: 0.3s; }
+        .opt-btn:hover { background: var(--neon-blue); color: black; font-weight: bold; transform: scale(1.02); }
+
+        /* اللعبة والفيديو */
+        canvas { background: #000 url('https://www.transparenttextures.com/patterns/stardust.png'); border: 3px solid var(--neon-blue); border-radius: 20px; width: 100%; cursor: crosshair; }
+        iframe { width: 100%; height: 450px; border-radius: 20px; border: 2px solid var(--neon-blue); box-shadow: 0 0 15px var(--neon-blue); }
+    </style>
+</head>
+<body>
+
+<div class="overlay">
+    <div id="home-screen">
+        <header>
+            <h1>⚡ هزيم الرعد: القائد يوسف مصطفى</h1>
+            <div class="designer">مكتشف المجرات المبدع - 2026</div>
+        </header>
+
+        <div class="grid-menu">
+            <div class="card" onclick="showPage('rocket-page')">🚀 رحلة 3D فضائية</div>
+            <div class="card" onclick="showPage('video-page')">🎬 أسرار النجوم</div>
+            <div class="card" onclick="showPage('quiz-page')">🧠 تحدي الـ 10 أسئلة</div>
+            <div class="card" onclick="showPage('game-page')">🎮 معركة المجرة</div>
+            <div class="card" onclick="showPage('music-page')">🎵 راديو الفضاء</div>
+            <div class="card" onclick="copyMyLink()" style="border-color: var(--gold);">📋 رابط موقع يوسف</div>
+        </div>
+    </div>
+
+    <section id="rocket-page" class="page" style="text-align: center;">
+        <button class="btn-back" onclick="goHome()">🔙 عودة</button>
+        <div class="scene-3d">
+            <div id="rocket">🚀</div>
+            <div id="target-planet" class="planet-3d"></div>
+        </div>
+        <button class="btn-back" style="background:var(--neon-blue); margin-top:30px; font-size: 1.2rem;" onclick="launchRocket()">إطلاق المحركات النفاثة! 🔥</button>
+        <p id="rocket-status" style="font-size: 1.5rem; color: var(--gold); margin-top: 15px;"></p>
+    </section>
+
+    <section id="video-page" class="page">
+        <button class="btn-back" onclick="goHome()">🔙 عودة</button>
+        <h2 style="color: var(--neon-blue);">🎬 سينما الفضاء: استكشاف 2026</h2>
+        <iframe src="https://www.youtube.com/embed/P5_GlAOCHyE" title="المجرة"></iframe>
+        <p style="margin-top:15px;">هذا الفيديو يشرح كيف تولد النجوم وتموت في أعماق الفضاء.</p>
+    </section>
+
+    <section id="quiz-page" class="page">
+        <button class="btn-back" onclick="goHome()">🔙 عودة</button>
+        <div class="quiz-container">
+            <h3 id="q-number" style="color: var(--gold);">السؤال 1</h3>
+            <p id="q-text" style="font-size: 1.5rem; margin-bottom: 25px;"></p>
+            <div id="q-options"></div>
+            <h2 id="quiz-result" style="text-align: center; color: var(--gold); font-size: 2.5rem;"></h2>
+        </div>
+    </section>
+
+    <section id="game-page" class="page">
+        <button class="btn-back" onclick="goHome()">🔙 عودة</button>
+        <h2 style="display: inline-block;">النقاط: <span id="game-score" style="color: var(--gold);">0</span></h2>
+        <canvas id="starGame" width="600" height="400"></canvas>
+        <p>حرك الماوس يميناً ويساراً لتجميع النجوم الذهبية بسفينتك!</p>
+    </section>
+
+    <section id="music-page" class="page">
+        <button class="btn-back" onclick="goHome()">🔙 عودة</button>
+        <div class="music-player">
+            <h2 id="track-name" style="color: var(--neon-blue);">راديو هزيم الرعد</h2>
+            <div class="visualizer" id="viz">
+                <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+            </div>
+            <div class="player-controls">
+                <button onclick="prevT()">⏮</button>
+                <button id="play-btn" onclick="toggleM()" style="width: 80px;">⏸</button>
+                <button onclick="nextT()">⏭</button>
+                <button style="background:#ff4757; color:white;" onclick="stopM()">⏹</button>
+            </div>
+            <p id="music-note" style="margin-top:15px; font-size: 0.9rem; opacity: 0.7;">الموسيقى تعمل تلقائياً مع الحركة</p>
+        </div>
+    </section>
+</div>
+
+<script>
+    /* --- منطق الموسيقى --- */
+    const playlist = [
+        {n: "إقلاع هزيم الرعد", u: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"},
+        {n: "سديم الأحلام", u: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"},
+        {n: "رقصة المذنبات", u: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3"}
+    ];
+    let trackIdx = 0;
+    let audio = new Audio(playlist[trackIdx].u);
+    audio.loop = true;
+
+    // تشغيل تلقائي ذكي عند أول تفاعل
+    document.body.addEventListener('click', () => { 
+        if(audio.paused) { audio.play(); updateMusicUI(); }
+    }, {once: true});
+
+    function updateMusicUI() {
+        document.getElementById('track-name').innerText = "الآن: " + playlist[trackIdx].n;
+        document.querySelectorAll('.bar').forEach(b => b.style.display = audio.paused ? 'none' : 'block');
+        document.getElementById('play-btn').innerText = audio.paused ? "▶" : "⏸";
+    }
+
+    function toggleM() { audio.paused ? audio.play() : audio.pause(); updateMusicUI(); }
+    function nextT() { trackIdx = (trackIdx + 1) % playlist.length; audio.src = playlist[trackIdx].u; audio.play(); updateMusicUI(); }
+    function prevT() { trackIdx = (trackIdx - 1 + playlist.length) % playlist.length; audio.src = playlist[trackIdx].u; audio.play(); updateMusicUI(); }
+    function stopM() { audio.pause(); audio.currentTime = 0; updateMusicUI(); }
+
+    /* --- الملاحة --- */
+    function showPage(id) {
+        document.getElementById('home-screen').style.display = 'none';
+        document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+        document.getElementById(id).style.display = 'block';
+        if(id === 'quiz-page') resetQuiz();
+        if(id === 'game-page') runGame();
+    }
+
+    function goHome() {
+        document.getElementById('home-screen').style.display = 'block';
+        document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+    }
+
+    /* --- رحلة الصاروخ 3D --- */
+    function launchRocket() {
+        const r = document.getElementById('rocket');
+        const p = document.getElementById('target-planet');
+        const status = document.getElementById('rocket-status');
+        
+        p.style.display = 'block';
+        // تأثير الحركة ثلاثية الأبعاد
+        r.style.transform = "translate(550px, -150px) scale(0.2) rotate(-30deg)";
+        status.innerText = "🚀 يوسف مصطفى يخترق حاجز الصوت والوقت...";
+        
+        setTimeout(() => {
+            status.innerText = "✅ تم الهبوط بسلام على كوكب الحمم! نصر عظيم!";
+            r.style.transform = "translate(0, 0) scale(1) rotate(0deg)";
+        }, 3500);
+    }
+
+    /* --- اختبار الـ 10 أسئلة الفضائية --- */
+    const qList = [
+        {q: "ما هو اسم مجرتنا؟", a: ["أندروميدا", "درب التبانة", "سديم الجبار"], c: 1},
+        {q: "ما هو الكوكب الملقب بالكوكب الأحمر؟", a: ["المريخ", "زحل", "الزهرة"], c: 0},
+        {q: "أكبر كواكب المجموعة الشمسية هو؟", a: ["نبتون", "الأرض", "المشتري"], c: 2},
+        {q: "كم عدد الكواكب في مجموعتنا الشمسية؟", a: ["7", "8", "9"], c: 1},
+        {q: "ما هو أقرب نجم للأرض؟", a: ["نجم الشمال", "الشمس", "ريجل"], c: 1},
+        {q: "أي كوكب يحيط به حلقات ضخمة من الجليد؟", a: ["زحل", "أورانوس", "عطارد"], c: 0},
+        {q: "ما هي الوحدة المستخدمة لقياس المسافات الكونية؟", a: ["الميل", "الكيلومتر", "السنة الضوئية"], c: 2},
+        {q: "هل يمكن سماع الصوت في الفضاء؟", a: ["نعم", "لا", "في بعض الكواكب فقط"], c: 1},
+        {q: "كوكب كان يعتبر كوكباً ثم صُنف كقزم؟", a: ["نبتون", "بلوتو", "عطارد"], c: 1},
+        {q: "من هو القائد المبدع لهذا الموقع؟", a: ["ناسا", "يوسف مصطفى", "إيلون ماسك"], c: 1}
+    ];
+    let curQ = 0, score = 0;
+
+    function resetQuiz() { 
+        curQ = 0; score = 0; 
+        document.getElementById('quiz-result').innerText=""; 
+        document.getElementById('q-options').style.display = "block";
+        showQ(); 
+    }
+
+    function showQ() {
+        if(curQ >= 10) { 
+            document.getElementById('q-text').innerText = "تمت المهمة بنجاح!";
+            document.getElementById('q-options').style.display = "none";
+            document.getElementById('q-number').innerText = "النتيجة النهائية";
+            document.getElementById('quiz-result').innerText = `البطل يوسف سجل: ${score} من 10`;
+            return;
+        }
+        const q = qList[curQ];
+        document.getElementById('q-number').innerText = `السؤال ${curQ+1} من 10`;
+        document.getElementById('q-text').innerText = q.q;
+        const opt = document.getElementById('q-options'); opt.innerHTML = "";
+        q.a.forEach((item, i) => {
+            const b = document.createElement('button'); b.className="opt-btn"; b.innerText = item;
+            b.onclick = () => { if(i===q.c) score++; curQ++; showQ(); };
+            opt.appendChild(b);
+        });
+    }
+
+    /* --- لعبة صائد النجوم --- */
+    function runGame() {
+        const canvas = document.getElementById('starGame'); const ctx = canvas.getContext('2d');
+        let px = 250, stars = [], sVal = 0;
+        
+        canvas.onmousemove = (e) => {
+            let rect = canvas.getBoundingClientRect();
+            px = (e.clientX - rect.left) * (canvas.width / rect.width) - 50;
+        };
+
+        function loop() {
+            if(document.getElementById('game-page').style.display === 'none') return;
+            ctx.clearRect(0,0,600,400);
+            
+            // سفينة يوسف
+            ctx.fillStyle = "#00d2ff";
+            ctx.shadowBlur = 15; ctx.shadowColor = "#00d2ff";
+            ctx.fillRect(px, 370, 100, 15);
+            ctx.shadowBlur = 0;
+
+            if(Math.random() < 0.05) stars.push({x: Math.random()*580, y: 0, s: Math.random()*3 + 2});
+            
+            stars.forEach((s, i) => {
+                s.y += s.s;
+                ctx.fillStyle = "yellow";
+                ctx.beginPath(); ctx.arc(s.x, s.y, 8, 0, Math.PI*2); ctx.fill();
+                
+                // اصطدام
+                if(s.y > 370 && s.x > px && s.x < px + 100) { 
+                    sVal += 10; 
+                    stars.splice(i, 1); 
+                    document.getElementById('game-score').innerText = sVal; 
+                }
+                if(s.y > 400) stars.splice(i, 1);
+            });
+            requestAnimationFrame(loop);
+        }
+        loop();
+    }
+
+    function copyMyLink() {
+        navigator.clipboard.writeText(window.location.href);
+        alert("🚀 تم نسخ رابط موقعك يا قائد يوسف! شاركه مع العالم.");
+    }
+</script>
+
+</body>
+</html>
